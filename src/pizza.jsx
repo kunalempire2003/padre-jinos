@@ -8,12 +8,13 @@
 //     )
 // }
 
-
 const Pizza = (props) => {
+    // counter = Date.now();//to get time difference between two clicks
     return (
-        <div className="pizza">
+        <div className="pizza" onClick={() => console.log(`Pizza clicked: ${props.name}, Count: ${counter}`)}>
             <input /> {/*valid but in html it is self closing tag, in JSX we can write it like this or*/}
-            <h1>{props.name}</h1> {/* js expression in JSX */}
+            <h1>{props.name}
+            </h1> {/* js expression in JSX */}
             <p>{props.description}</p>
             <img src={props.image} alt={props.name} />
         </div>
