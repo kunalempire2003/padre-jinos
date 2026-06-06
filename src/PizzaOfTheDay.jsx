@@ -7,8 +7,21 @@ const intl = new Intl.NumberFormat("en-US", {
 
 const PizzaOfTheDay = () => {
     const pizzaOfTheDay = usePizzaofTheDay();
+    // show centered circular loader while data is loading
     if (!pizzaOfTheDay) {
-        return <p>Loading...</p>
+        return (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '200px' }}>
+                <div style={{
+                    width: 48,
+                    height: 48,
+                    border: '6px solid #eee',
+                    borderTop: '6px solid red',
+                    borderRadius: '50%',
+                    animation: 'spin 1s linear infinite'
+                }} />
+                <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
+            </div>
+        )
     }
 
     return (
