@@ -7,7 +7,7 @@ export const usePizzaofTheDay = () => {
 
     useEffect(() => {
         async function fetchPizzaOfTheDay() {
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            await new Promise(resolve => setTimeout(resolve, 100));
             const res = await fetch("/api/pizza-of-the-day");
             const pizzaJson = await res.json();
             setPizzaOfTheDay(pizzaJson);
